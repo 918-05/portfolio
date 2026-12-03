@@ -1,0 +1,19 @@
+{
+  "name": "日常工作台 · Daily Workbench",
+  "short_name": "工作台",
+  "description": "计划、工具、学习、减肥、娱乐一站式个人工作台，支持云端同步，电脑手机共用一份数据。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eaf4ff",
+  "theme_color": "#ffd6e0",
+  "lang": "zh-CN",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
