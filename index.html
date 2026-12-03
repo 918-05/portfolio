@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WB Workbench · 产品作品集</title>
+<meta name="description" content="一站式个人效率工作台 WB Workbench 的产品设计案例研究">
+<style>
+/* ===================== 与工作台一致 · 韩系软萌云朵风 ===================== */
+:root {
+  --sky: #a8dbf5; --sky-2: #d2effd;
+  --cloud: #ffffff;
+  --pink: #ffe0ec; --pink-2: #ffc2d6;
+  --yellow: #fff4c9; --yellow-2: #ffe79e;
+  --mint: #e0f7f3; --mint-2: #b8efe6;
+  --lavender: #eef1ff; --lavender-2: #d4dcff;
+  --text: #4a4e69; --text-dim: #8e92aa;
+  --accent: #ff85a7; --accent-2: #ffd166; --accent-3: #7fdbda;
+  --shadow: rgba(109, 119, 161, .12);
+  --radius: 28px; --radius-lg: 38px; --radius-sm: 18px;
+  --maxw: 1180px;
+  --font: "Comic Sans MS", "Chalkboard SE", "Marker Felt", "PingFang SC", "Microsoft YaHei", cursive, sans-serif;
+}
+[data-theme="dark"] {
+  --sky: #1f233a; --sky-2: #2a3052;
+  --cloud: #2e3354;
+  --pink: #4a3550; --pink-2: #6a4a6b;
+  --yellow: #4a4538; --yellow-2: #6b6448;
+  --mint: #2f4a4a; --mint-2: #3d6260;
+  --lavender: #343a5c; --lavender-2: #4a517a;
+  --text: #f0e6ff; --text-dim: #a7abc4;
+  --accent: #ff9ebd; --accent-2: #ffe08a; --accent-3: #9bf0e9;
+  --shadow: rgba(0, 0, 0, .35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); color: var(--text); line-height: 1.6; font-size: 15px;
+  min-height: 100vh; overflow-x: hidden;
+  background-color: var(--sky-2);
+  background-image:
+    radial-gradient(circle at 12% 12%, rgba(255,255,255,.55) 0%, transparent 22%),
+    radial-gradient(circle at 88% 8%, rgba(255,230,240,.55) 0%, transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(230,247,243,.55) 0%, transparent 30%),
+    linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M16 14c0-3 3-5 5-3 2-3 6-2 6 2 0 4-5 8-6 9-1-1-6-5-6-9z' fill='rgba(255,255,255,.28)'/%3E%3Cpath d='M62 24l1.5 4h4.5l-3.5 2.5 1.5 4.5-4-3-4 3 1.5-4.5-3.5-2.5h4.5z' fill='rgba(255,255,255,.25)'/%3E%3Ccircle cx='40' cy='60' r='2' fill='rgba(255,255,255,.3)'/%3E%3C/svg%3E");
+  background-attachment: fixed; -webkit-font-smoothing: antialiased;
+  transition: background-color .35s ease, color .35s ease;
+}
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 12% 12%, rgba(255,255,255,.08) 0%, transparent 22%),
+    radial-gradient(circle at 88% 8%, rgba(255,180,200,.08) 0%, transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(150,230,220,.08) 0%, transparent 30%),
+    linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M16 14c0-3 3-5 5-3 2-3 6-2 6 2 0 4-5 8-6 9-1-1-6-5-6-9z' fill='rgba(255,255,255,.07)'/%3E%3Cpath d='M62 24l1.5 4h4.5l-3.5 2.5 1.5 4.5-4-3-4 3 1.5-4.5-3.5-2.5h4.5z' fill='rgba(255,255,255,.06)'/%3E%3Ccircle cx='40' cy='60' r='2' fill='rgba(255,255,255,.08)'/%3E%3C/svg%3E");
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+/* ----- 涂鸦装饰 ----- */
+.doodles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.doodle { position: absolute; filter: drop-shadow(0 4px 8px rgba(0,0,0,.05)); }
+.doodle.cloud { width: 120px; top: 100px; left: -24px; animation: drift 18s ease-in-out infinite alternate; }
+.doodle.cloud2 { width: 92px; top: 220px; right: 4%; animation: drift 22s ease-in-out infinite alternate-reverse; }
+.doodle.star { width: 32px; top: 300px; left: 8%; animation: spin 14s linear infinite; }
+.doodle.heart { width: 30px; top: 46%; right: 6%; animation: bob 4s ease-in-out infinite; }
+.doodle.plane { width: 42px; top: 15%; right: 26%; transform: rotate(15deg); animation: fly 16s ease-in-out infinite alternate; }
+.doodle.flower { width: 36px; bottom: 12%; right: 8%; animation: sway 6s ease-in-out infinite; }
+.doodle.bear { width: 40px; bottom: 30%; left: 3%; animation: bob 6s ease-in-out infinite .5s; }
+@keyframes drift { from{transform:translateX(0)} to{transform:translateX(18px)} }
+@keyframes bob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-12px) rotate(2deg)} }
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes fly { from{transform:rotate(15deg) translate(0,0)} to{transform:rotate(18deg) translate(12px,8px)} }
+@keyframes sway { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} }
+@keyframes popIn { from{opacity:0;transform:translateY(12px) scale(.97)} to{opacity:1;transform:none} }
+
+/* ----- 顶栏 ----- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 14px; padding: 10px 20px;
+  background: rgba(255,255,255,.55); backdrop-filter: blur(12px);
+  border-bottom: 2px dashed rgba(255,255,255,.6);
+}
+[data-theme="dark"] .topbar { background: rgba(46,51,84,.6); border-bottom-color: rgba(255,255,255,.1); }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; color: var(--text); letter-spacing: .5px; white-space: nowrap; }
+.brand .logo {
+  width: 34px; height: 34px; border-radius: 14px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  font-size: 13px; font-weight: 900; box-shadow: 0 4px 10px rgba(255,133,167,.3);
+}
+.nav { display: flex; gap: 8px; margin: 0 auto; flex-wrap: wrap; }
+.nav-btn, .mini-btn, .icon-btn { font-family: var(--font); }
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 9px 16px; border-radius: 999px;
+  background: var(--cloud); color: var(--text-dim); border: 2px solid rgba(255,255,255,.7);
+  box-shadow: 0 3px 0 var(--shadow); cursor: pointer; font-size: 14px; font-weight: 800;
+  transition: transform .12s, box-shadow .12s, color .18s;
+}
+.nav-btn:hover { color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.nav-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--shadow); }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+  border-radius: 50%; border: 2px solid rgba(255,255,255,.7); background: var(--cloud);
+  color: var(--text); cursor: pointer; box-shadow: 0 3px 0 var(--shadow);
+  transition: transform .12s, box-shadow .12s, background .18s; font-size: 17px;
+}
+.icon-btn:hover { transform: translateY(-2px); background: var(--pink); text-decoration: none; }
+.mini-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px;
+  cursor: pointer; border: 2px solid #fff; background: var(--cloud); color: var(--text);
+  font-size: 13px; font-weight: 800; box-shadow: 0 3px 0 var(--shadow);
+  transition: background .18s, transform .1s, box-shadow .1s; white-space: nowrap;
+}
+.mini-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.mini-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--shadow); }
+.mini-btn.solid { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: rgba(255,255,255,.45); }
+.topbar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+/* ----- 云朵卡片 ----- */
+.card {
+  position: relative; background: var(--cloud); border: 3px solid #fff;
+  border-radius: 34px 40px 36px 42px / 44px 38px 46px 40px;
+  padding: 24px 22px; filter: drop-shadow(0 7px 16px var(--shadow));
+  transition: transform .22s ease, filter .22s ease; animation: popIn .5s ease both;
+  -webkit-mask:
+    radial-gradient(circle 13px at 50% 0, #0000 0 12px, #000 13px) repeat-x 0 0 / 26px 100%,
+    radial-gradient(circle 13px at 50% 100%, #0000 0 12px, #000 13px) repeat-x 0 100% / 26px 100%;
+  mask:
+    radial-gradient(circle 13px at 50% 0, #0000 0 12px, #000 13px) repeat-x 0 0 / 26px 100%,
+    radial-gradient(circle 13px at 50% 100%, #0000 0 12px, #000 13px) repeat-x 0 100% / 26px 100%;
+}
+.card:hover { transform: translateY(-4px) rotate(.4deg); filter: drop-shadow(0 11px 22px var(--shadow)); }
+.card.pink { background: var(--pink); }
+.card.yellow { background: var(--yellow); }
+.card.mint { background: var(--mint); }
+.card.lavender { background: var(--lavender); }
+[data-theme="dark"] .card { border-color: rgba(255,255,255,.14); }
+.badge {
+  font-size: 12px; font-weight: 900; color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  padding: 5px 12px; border-radius: 999px; box-shadow: 0 2px 0 rgba(0,0,0,.08);
+}
+.chip {
+  display: inline-block; padding: 7px 13px; border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.55);
+  color: var(--text-dim); font-size: 13px; font-weight: 800; box-shadow: 0 2px 0 var(--shadow);
+}
+
+/* ----- Hero ----- */
+.hero {
+  max-width: var(--maxw); margin: 22px auto 0; padding: 32px 36px;
+  display: flex; align-items: center; justify-content: space-between; gap: 26px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
+  color: var(--text); border: 3px solid #fff;
+  border-radius: 45px 55px 50px 40px / 55px 45px 60px 50px;
+  box-shadow: 0 8px 0 rgba(255,133,167,.15), 0 16px 40px var(--shadow);
+  position: relative; overflow: hidden; animation: popIn .6s ease both;
+}
+.hero::after { content:""; position:absolute; right:-50px; top:-50px; width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,.25); }
+.hero::before { content:""; position:absolute; left:-30px; bottom:-40px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.18); }
+.hero-left { position: relative; z-index: 1; flex: 1 1 380px; }
+.kicker { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:900; color:var(--text); background:rgba(255,255,255,.7); padding:6px 13px; border-radius:999px; border:2px solid #fff; }
+.hero h1 { margin:14px 0 4px; font-size:clamp(34px,5vw,50px); font-weight:900; letter-spacing:.5px; line-height:1.1; }
+.hero h1 .g { background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-sub { font-size:19px; font-weight:900; margin-bottom:10px; }
+.hero-desc { color:var(--text); font-size:14px; font-weight:700; max-width:460px; opacity:.85; }
+.hero-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.hero-tags .t { background:rgba(255,255,255,.75); border:2px solid #fff; border-radius:999px; padding:7px 13px; font-size:12px; font-weight:900; box-shadow:0 2px 0 var(--shadow); }
+.hero-cta { margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; }
+
+/* mockup */
+.mockup { position:relative; z-index:1; flex:1 1 320px; display:grid; place-items:center; min-width:280px; }
+.window { width:100%; max-width:400px; background:var(--cloud); border:3px solid #fff; border-radius:26px; box-shadow:0 10px 26px var(--shadow); overflow:hidden; transform:rotate(-1.5deg); }
+.win-top { display:flex; align-items:center; gap:7px; padding:12px 15px; border-bottom:2px dashed rgba(255,255,255,.7); background:rgba(255,255,255,.4); }
+.win-top i { width:10px; height:10px; border-radius:50%; }
+.win-top .w1{background:#ff9ebd}.win-top .w2{background:#ffe08a}.win-top .w3{background:#9bf0e9}
+.win-top span { margin-left:auto; font-size:11px; color:var(--text-dim); font-weight:800; }
+.win-body { display:flex; min-height:250px; padding:14px; gap:12px; }
+.side { width:58px; border-right:2px dashed rgba(255,255,255,.7); padding-right:10px; display:flex; flex-direction:column; gap:10px; }
+.side .si { height:24px; border-radius:10px; background:var(--lavender); display:grid; place-items:center; font-size:10px; font-weight:900; color:var(--text-dim); }
+.side .si.on { background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; }
+.main { flex:1; display:flex; flex-direction:column; gap:10px; }
+.m-head { height:14px; width:55%; border-radius:8px; background:rgba(255,255,255,.7); }
+.m-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.m-card { border:2px solid #fff; border-radius:14px; padding:12px; min-height:74px; }
+.m-card .bar { height:7px; border-radius:5px; margin-bottom:10px; }
+.m-card .l { height:5px; border-radius:4px; background:rgba(255,255,255,.75); margin-bottom:6px; }
+.m-card .l.s { width:60%; }
+.c1{background:var(--pink)} .c2{background:var(--yellow)} .c3{background:var(--mint)} .c4{background:var(--lavender)}
+.c1 .bar{background:var(--accent)} .c2 .bar{background:var(--accent-2)} .c3 .bar{background:var(--accent-3)} .c4 .bar{background:var(--lavender-2)}
+
+/* ----- 区块 ----- */
+section { padding:44px 0; scroll-margin-top:74px; position:relative; z-index:1; }
+.sec-head { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+.sec-head h2 { font-size:clamp(23px,3.4vw,31px); font-weight:900; margin:0; }
+.sec-head .en { color:var(--text-dim); font-size:12px; font-weight:800; opacity:.8; }
+.lead-txt { font-size:16px; font-weight:700; color:var(--text); max-width:780px; margin-bottom:26px; opacity:.9; }
+.lead-txt strong { color:var(--accent); }
+
+/* 概览数据 */
+.grid { display:grid; gap:16px; }
+.g4 { grid-template-columns:repeat(4,1fr); }
+.g3 { grid-template-columns:repeat(3,1fr); }
+.g2 { grid-template-columns:repeat(2,1fr); }
+.stat { padding:22px 20px; text-align:center; }
+.stat .num { font-size:34px; font-weight:900; line-height:1; color:var(--accent); }
+.stat .num.small { font-size:19px; }
+.stat .lb { font-size:13px; font-weight:900; margin-top:10px; }
+.stat .sub { font-size:11px; color:var(--text-dim); font-weight:700; margin-top:4px; }
+
+/* 问题卡 */
+.pc h3 { font-size:18px; font-weight:900; margin:0 0 10px; display:flex; align-items:center; gap:8px; }
+.pc .em { font-size:22px; }
+.pc p { font-size:14px; font-weight:700; color:var(--text); opacity:.85; margin:0; }
+.quote {
+  margin-top:20px; padding:16px 20px; border-left:4px dashed var(--accent);
+  background:rgba(255,255,255,.55); border-radius:var(--radius-sm); font-size:15px; font-weight:800;
+}
+.quote small { display:block; color:var(--text-dim); font-size:12px; font-weight:700; margin-top:8px; }
+
+/* 角色 */
+.role-box { padding:28px; }
+.role-title .big { font-size:24px; font-weight:900; line-height:1.35; }
+.role-title .big span { color:var(--accent); }
+.role-title p { color:var(--text-dim); font-size:13px; font-weight:700; margin-top:10px; }
+.duties { display:flex; flex-wrap:wrap; gap:9px; align-content:flex-start; }
+.duties .chip { background:rgba(255,255,255,.75); }
+
+/* 方案 featured */
+.featured {
+  background:linear-gradient(135deg,var(--pink) 0%,var(--lavender) 100%);
+  border:3px solid #fff; border-radius:40px 46px 42px 48px / 48px 42px 50px 44px;
+  padding:30px; box-shadow:0 8px 0 rgba(255,133,167,.12),0 16px 40px var(--shadow);
+  margin-bottom:16px; animation:popIn .5s ease both;
+}
+.featured h3 { font-size:24px; font-weight:900; margin:12px 0 8px; }
+.featured>p { color:var(--text); font-size:14px; font-weight:700; max-width:720px; opacity:.88; }
+.loop { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px; }
+.step { background:rgba(255,255,255,.8); border:2px solid #fff; border-radius:var(--radius); padding:18px; position:relative; box-shadow:0 3px 0 var(--shadow); }
+.step .n { font-size:11px; font-weight:900; color:var(--accent); }
+.step h4 { font-size:16px; font-weight:900; margin:8px 0; }
+.step p { font-size:13px; font-weight:700; color:var(--text); opacity:.85; }
+.step .arrow { position:absolute; right:-16px; top:50%; transform:translateY(-50%); font-size:22px; color:var(--accent); z-index:2; font-weight:900; }
+.outcome { margin-top:18px; padding:14px 18px; background:rgba(255,255,255,.75); border:2px dashed var(--accent-2); border-radius:var(--radius-sm); font-size:14px; font-weight:800; }
+.outcome b { color:var(--accent); }
+.sc h3 { font-size:18px; font-weight:900; margin-bottom:8px; display:flex; align-items:center; gap:9px; }
+.sc .em { font-size:21px; }
+.sc p { font-size:14px; font-weight:700; color:var(--text); opacity:.85; margin:0; }
+.sc ul { list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+.sc li { font-size:13px; font-weight:700; color:var(--text); opacity:.85; padding-left:18px; position:relative; }
+.sc li::before { content:"→"; position:absolute; left:0; color:var(--accent); font-weight:900; }
+
+/* 功能全景 */
+.fmap { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.fm { padding:18px; text-align:center; }
+.fm .fi { font-size:26px; margin-bottom:8px; }
+.fm h4 { font-size:15px; font-weight:900; margin-bottom:3px; }
+.fm p { font-size:11px; color:var(--text-dim); font-weight:700; margin:0; }
+
+/* 占位 */
+.ph { border:2px dashed var(--accent); background:rgba(255,255,255,.6); border-radius:999px; padding:2px 10px; color:var(--accent); font-size:12px; font-weight:900; }
+.impact-note { display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:rgba(255,255,255,.6); border:2px dashed var(--accent-2); border-radius:var(--radius-sm); padding:12px 16px; margin-bottom:20px; font-size:13px; font-weight:700; }
+
+/* 复盘 */
+.rb h3 { font-size:18px; font-weight:900; margin-bottom:14px; display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.rb ul { list-style:none; display:flex; flex-direction:column; gap:11px; }
+.rb li { font-size:14px; font-weight:700; color:var(--text); opacity:.88; padding-left:18px; position:relative; line-height:1.6; }
+.rb li::before { content:"•"; position:absolute; left:2px; color:var(--accent); font-size:18px; line-height:1; }
+
+/* 工作台 CTA */
+.cta {
+  max-width:var(--maxw); margin:10px auto 30px; padding:34px 36px;
+  background:linear-gradient(135deg,var(--mint) 0%,var(--lavender) 100%);
+  border:3px solid #fff; border-radius:45px 55px 50px 40px / 55px 45px 60px 50px;
+  box-shadow:0 8px 0 rgba(127,219,218,.2),0 16px 40px var(--shadow);
+  text-align:center; position:relative; z-index:1;
+}
+.cta h3 { font-size:clamp(22px,3vw,30px); font-weight:900; margin:0 0 8px; }
+.cta p { font-size:14px; font-weight:700; color:var(--text); opacity:.85; margin:0 auto 18px; max-width:560px; }
+.cta .mini-btn.solid { font-size:15px; padding:12px 24px; }
+.cta-qr { margin:20px auto 0; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.cta-qr img { width:150px; height:150px; background:#fff; padding:8px; border-radius:18px; border:3px solid #fff; box-shadow:0 6px 18px var(--shadow); }
+.cta-qr span { font-size:13px; font-weight:800; color:var(--text); opacity:.9; }
+
+/* footer */
+footer { padding:30px 20px 50px; text-align:center; position:relative; z-index:1; }
+footer .big { font-size:22px; font-weight:900; }
+footer .big span { color:var(--accent); }
+footer .contact { margin-top:16px; display:flex; justify-content:center; flex-wrap:wrap; gap:12px; font-size:13px; font-weight:700; color:var(--text-dim); }
+footer .hint { margin-top:20px; color:var(--text-dim); font-size:12px; font-weight:700; }
+
+/* reveal */
+.reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease,transform .6s ease; }
+.reveal.in { opacity:1; transform:none; }
+
+/* 响应式 */
+@media(max-width:980px){
+  .g4,.g3,.fmap{grid-template-columns:repeat(2,1fr)}
+  .loop{grid-template-columns:1fr}
+  .step .arrow{display:none}
+  .nav{display:none}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .g4,.g3,.g2,.fmap{grid-template-columns:1fr 1fr;gap:10px}
+  .hero{padding:24px 20px;border-radius:32px}
+  .topbar{padding:9px 10px;gap:6px}
+  .brand{font-size:13px}
+  .brand-sub{display:none}
+  .topbar-right{gap:5px}
+  .topbar-right .mini-btn{padding:8px 10px;font-size:11px}
+  .topbar-right .icon-btn{width:34px;height:34px}
+  .doodles{overflow:hidden}
+  .stat .num{font-size:28px}
+}
+
+/* 打印 / PDF */
+@media print{
+  :root{--sky:#fff;--sky-2:#fff;--cloud:#fff;--pink:#fff0f5;--yellow:#fffbe6;--mint:#eafaf6;--lavender:#f0f2ff;--text:#222;--text-dim:#666;--shadow:rgba(0,0,0,.1)}
+  body{background:#fff!important;background-image:none!important;font-size:12px}
+  .doodles,.topbar,.cta .mini-btn,.icon-btn{display:none!important}
+  .hero{margin-top:0;box-shadow:none;animation:none}
+  section{padding:20px 0;break-inside:avoid}
+  .card,.featured,.step,.cta{break-inside:avoid;box-shadow:none;animation:none;-webkit-mask:none;mask:none}
+  .reveal{opacity:1!important;transform:none!important}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<!-- 涂鸦 -->
+<div class="doodles" aria-hidden="true">
+  <svg class="doodle cloud" viewBox="0 0 120 70"><path d="M20 55c-12 0-18-8-18-17S9 21 20 21c3-11 14-17 25-13 8-9 24-8 31 2 12-2 22 6 22 18s-9 19-21 19z" fill="#fff" opacity=".75"/></svg>
+  <svg class="doodle cloud2" viewBox="0 0 120 70"><path d="M20 55c-12 0-18-8-18-17S9 21 20 21c3-11 14-17 25-13 8-9 24-8 31 2 12-2 22 6 22 18s-9 19-21 19z" fill="#fff" opacity=".7"/></svg>
+  <svg class="doodle star" viewBox="0 0 32 32"><path d="M16 2l3.5 10.5H30l-11 7 4 10.5L16 22 9 30l4-10.5-11-7h10.5z" fill="#ffe08a" opacity=".85"/></svg>
+  <svg class="doodle heart" viewBox="0 0 32 32"><path d="M16 28C8 22 3 17 3 11 3 6 7 3 11 3c2 0 4 1 5 3 1-2 3-3 5-3 4 0 8 3 8 8 0 6-5 11-13 17z" fill="#ff9ebd" opacity=".8"/></svg>
+  <svg class="doodle plane" viewBox="0 0 44 44"><path d="M4 22l36-14-12 34-7-13z" fill="#9bf0e9" opacity=".8"/></svg>
+  <svg class="doodle flower" viewBox="0 0 36 36"><g fill="#ffc2d6" opacity=".85"><circle cx="18" cy="8" r="6"/><circle cx="28" cy="18" r="6"/><circle cx="18" cy="28" r="6"/><circle cx="8" cy="18" r="6"/></g><circle cx="18" cy="18" r="5" fill="#ffe08a"/></svg>
+  <svg class="doodle bear" viewBox="0 0 40 40"><circle cx="10" cy="10" r="8" fill="#d4dcff" opacity=".8"/><circle cx="30" cy="10" r="8" fill="#d4dcff" opacity=".8"/><circle cx="20" cy="22" r="14" fill="#eef1ff" opacity=".9"/><circle cx="15" cy="20" r="2" fill="#4a4e69"/><circle cx="25" cy="20" r="2" fill="#4a4e69"/></svg>
+</div>
+
+<!-- 顶栏 -->
+<div class="topbar">
+  <div class="brand"><span class="logo">WB</span> 作品集 <span class="brand-sub" style="color:var(--text-dim);font-weight:700;font-size:13px">· 产品案例</span></div>
+  <div class="nav">
+    <a class="nav-btn" href="#overview">概览</a>
+    <a class="nav-btn" href="#problem">问题</a>
+    <a class="nav-btn" href="#role">角色</a>
+    <a class="nav-btn" href="#solution">方案</a>
+    <a class="nav-btn" href="#features">功能</a>
+    <a class="nav-btn" href="#retro">复盘</a>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">🌙</button>
+    <button class="mini-btn" onclick="window.print()">导出 PDF</button>
+    <a class="mini-btn solid wb-link" href="./demo/">🚀 工作台</a>
+  </div>
+</div>
+
+<!-- Hero -->
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <span class="kicker">✦ 产品案例研究 · 独立项目</span>
+      <h1>WB <span class="g">Workbench</span></h1>
+      <div class="hero-sub">一站式个人效率工作台</div>
+      <p class="hero-desc">把日程、习惯、健康、学习、娱乐装进同一个 App。从 0 到 1 定义、设计并落地的一款 PWA 产品，用统一的信息架构消除工具割裂带来的认知负担。</p>
+      <div class="hero-tags">
+        <span class="t">☁️ 5 大功能模块</span>
+        <span class="t">📱 PWA 跨端</span>
+        <span class="t">✨ 4 类 AI 能力</span>
+        <span class="t">🌱 0 → 1 独立落地</span>
+      </div>
+      <div class="hero-cta">
+        <a class="mini-btn solid wb-link" href="./demo/">🚀 体验真实工作台</a>
+        <a class="mini-btn" href="#overview">↓ 看看设计过程</a>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="window">
+        <div class="win-top"><i class="w1"></i><i class="w2"></i><i class="w3"></i><span>wb.workbench / dashboard</span></div>
+        <div class="win-body">
+          <div class="side"><div class="si on">◈</div><div class="si">▦</div><div class="si">◷</div><div class="si">✎</div><div class="si">♡</div></div>
+          <div class="main">
+            <div class="m-head"></div>
+            <div class="m-grid">
+              <div class="m-card c1"><div class="bar" style="width:60%"></div><div class="l"></div><div class="l s"></div></div>
+              <div class="m-card c2"><div class="bar" style="width:45%"></div><div class="l"></div><div class="l s"></div></div>
+              <div class="m-card c3"><div class="bar" style="width:70%"></div><div class="l"></div><div class="l s"></div></div>
+              <div class="m-card c4"><div class="bar" style="width:52%"></div><div class="l"></div><div class="l s"></div></div>
+            </div>
+            <div class="m-card" style="background:rgba(255,255,255,.6);min-height:58px"><div class="l" style="height:8px;width:80%;background:rgba(255,255,255,.9)"></div><div class="l s" style="margin-top:12px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 概览 -->
+<section id="overview" class="wrap">
+  <div class="sec-head reveal"><span class="badge">01</span><h2>项目概览</h2><span class="en">OVERVIEW</span></div>
+  <p class="lead-txt reveal">一款面向个人的<strong>效率工具整合型产品</strong>：用统一的"模块插槽"架构承载 5 大生活场景，支持跨平台数据同步、离线可用与 AI 能力增强。我独立负责从需求定义到工程落地的完整闭环。</p>
+  <div class="grid g4 reveal">
+    <div class="card pink stat"><div class="num">5<small>大</small></div><div class="lb">功能模块</div><div class="sub">计划 · 工具 · 学习 · 减肥 · 娱乐</div></div>
+    <div class="card yellow stat"><div class="num">4<small>类</small></div><div class="lb">AI 能力</div><div class="sub">语音 / TTS / 视觉 / 生成</div></div>
+    <div class="card mint stat"><div class="num">3<small>端</small></div><div class="lb">使用形态</div><div class="sub">网页 · 桌面 · 移动主屏</div></div>
+    <div class="card lavender stat"><div class="num">0</div><div class="lb">发布事故</div><div class="sub">双端自动化回归保障</div></div>
+  </div>
+</section>
+
+<!-- 问题 -->
+<section id="problem" class="wrap">
+  <div class="sec-head reveal"><span class="badge">02</span><h2>问题与洞察</h2><span class="en">PROBLEM & INSIGHT</span></div>
+  <p class="lead-txt reveal">设计起点来自一个真实观察：人们为了管理生活，不得不在多个工具之间反复横跳，而工具之间彼此割裂，反而制造了新的负担。</p>
+  <div class="grid g3 reveal">
+    <div class="card pink pc"><h3><span class="em">🧩</span> 工具割裂</h3><p>日历记日程、备忘录写待办、另一个 App 打卡……用户每天在 5–8 个工具间切换，注意力被持续打断。</p></div>
+    <div class="card yellow pc"><h3><span class="em">🔁</span> 内容同质化</h3><p>内置学习资料池有限，"换一批"只是重排顺序，用户很快发现"刷来刷去都是这几样"，新鲜感迅速流失。</p></div>
+    <div class="card mint pc"><h3><span class="em">📱</span> 多端不同步</h3><p>手机记一半、电脑接不上，数据散落在各处，缺乏统一、可靠、跨设备一致的体验。</p></div>
+  </div>
+</section>
+
+<!-- 角色 -->
+<section id="role" class="wrap">
+  <div class="sec-head reveal"><span class="badge">03</span><h2>我的角色</h2><span class="en">MY ROLE</span></div>
+  <div class="card lavender role-box reveal">
+    <div class="grid g2" style="align-items:center">
+      <div class="role-title">
+        <div class="big">独立<br><span>产品经理</span> + 全栈实现</div>
+        <p>从用户调研到上线迭代，全程独立闭环。这迫使我用"用户价值"而非"技术炫技"驱动每一个决策。</p>
+      </div>
+      <div class="duties">
+        <span class="chip">用户调研</span><span class="chip">需求定义与优先级</span><span class="chip">信息架构</span>
+        <span class="chip">交互与视觉原型</span><span class="chip">前端工程</span><span class="chip">服务端与同步</span>
+        <span class="chip">AI 接入与隐私</span><span class="chip">质量治理</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 方案 -->
+<section id="solution" class="wrap">
+  <div class="sec-head reveal"><span class="badge">04</span><h2>方案与决策</h2><span class="en">SOLUTION</span></div>
+  <div class="featured reveal">
+    <span class="badge">★ 核心案例 · 用户反馈闭环</span>
+    <h3>把一条吐槽，拆解成三层产品解法</h3>
+    <p>面对"内容太固定"的反馈，我没有止于"再加一批内容"的补丁，而是把它拆成一条从供给侧到用户侧再到智能侧的完整解法链。</p>
+    <div class="loop">
+      <div class="step"><div class="n">STEP 01 · 倾听</div><h4>捕捉真实痛点</h4><p>识别反馈背后的本质：不是"内容少"，而是"缺乏新鲜感与个性化"。</p><span class="arrow">➜</span></div>
+      <div class="step"><div class="n">STEP 02 · 拆解</div><h4>分层定义解法</h4><p>拆成三层：扩充内置供给 / 开放用户共创 / 引入 AI 实时生成。</p><span class="arrow">➜</span></div>
+      <div class="step"><div class="n">STEP 03 · 落地</div><h4>组合方案上线</h4><p>资料池扩容、每模块"＋添加"自定义、AI 每日生成并参与轮换。</p></div>
+    </div>
+    <div class="outcome"><b>结果：</b>内容从"固定不变"变为"常看常新"，用户从被动消费者变成内容生产者。</div>
+  </div>
+  <div class="grid g2 reveal">
+    <div class="card pink sc"><h3><span class="em">🧩</span> 统一模块架构</h3><p>设计"模块插槽"式信息架构，让 5 大场景在统一框架内并行迭代。</p><ul><li>新增模块平均接入成本显著降低</li><li>跨模块统一收藏 / 笔记体验</li><li>设置、主题、同步能力全局复用</li></ul></div>
+    <div class="card yellow sc"><h3><span class="em">📱</span> 移动优先 + PWA</h3><p>在原生 App 与网页之间，选择 PWA 作为技术—商业权衡的结果。</p><ul><li>零上架成本、即点即用、可添加到主屏</li><li>离线可用 + 静默更新，弱网体验稳定</li><li>核心操作遵循 44px 无障碍触控规范</li></ul></div>
+    <div class="card mint sc"><h3><span class="em">✨</span> AI 能力产品化</h3><p>规划语音、视觉、生成三类 AI 场景，平衡能力可用性与安全成本。</p><ul><li>语音输入 / 合成朗读 / 拍图识物 / 内容生成</li><li>"密钥只存浏览器、服务端仅转发"的隐私架构</li><li>费用与模型由用户自选，产品保持中立</li></ul></div>
+    <div class="card lavender sc"><h3><span class="em">🛡️</span> 质量与版本治理</h3><p>用工程化手段保障快速迭代下的稳定性。</p><ul><li>Playwright 桌面 1280 + 移动 390 双端回归</li><li>Service Worker 版本化，发布后自动更新</li><li>多版本发布保持 0 控制台报错</li></ul></div>
+  </div>
+</section>
+
+<!-- 功能 -->
+<section id="features" class="wrap">
+  <div class="sec-head reveal"><span class="badge">05</span><h2>功能全景</h2><span class="en">FEATURE MAP</span></div>
+  <div class="fmap reveal">
+    <div class="card pink fm"><div class="fi">🗓️</div><h4>计划</h4><p>日程 · 待办 · 习惯打卡</p></div>
+    <div class="card yellow fm"><div class="fi">🛠️</div><h4>工具</h4><p>语音 · 识别 · 翻译 · 收藏</p></div>
+    <div class="card mint fm"><div class="fi">📚</div><h4>学习</h4><p>英语 · 技能 · 表达 · 设计</p></div>
+    <div class="card lavender fm"><div class="fi">🔥</div><h4>减肥</h4><p>饮食 · 健身 · 体重打卡</p></div>
+    <div class="card pink fm"><div class="fi">🎬</div><h4>娱乐</h4><p>电影 · 书籍 · 游戏 · 手工</p></div>
+  </div>
+</section>
+
+<!-- 复盘 -->
+<section id="retro" class="wrap">
+  <div class="sec-head reveal"><span class="badge">06</span><h2>复盘与思考</h2><span class="en">RETROSPECTIVE</span></div>
+  <div class="grid g2 reveal">
+    <div class="card yellow rb"><h3>如果再做一次 <span class="badge">Next</span></h3><ul>
+      <li>更早引入埋点与数据驱动的内容推荐，用真实数据决定"换一批"推什么。</li>
+      <li>探索多人 / 家庭共享场景，把个人工具升级为轻协作产品。</li>
+      <li>建立可量化的北极星指标与实验机制，让每次迭代都能被数据验证。</li>
+    </ul></div>
+    <div class="card mint rb"><h3>方法论沉淀 <span class="badge">Learn</span></h3><ul>
+      <li>把模糊的用户情绪（"没意思"）拆解为可执行、可分层的产品解法。</li>
+      <li>技术选型本质是商业权衡：PWA、密钥不出端、按量计费，都是在约束中求最优解。</li>
+      <li>独立闭环一个项目，让我学会用"用户价值"而非"实现难度"排优先级。</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 工作台 CTA -->
+<div class="cta reveal">
+  <h3>☁️ 想亲手体验这个工作台？</h3>
+  <p>这是作品集背后真实可交互的产品——日程、习惯、健康、学习、娱乐全都能点开用，支持添加到主屏幕当 App。</p>
+  <a class="mini-btn solid wb-link" href="./demo/">🚀 打开工作台</a>
+</div>
+</main>
+
+<footer>
+  <div class="big">感谢观看 · <span>Let's build something useful.</span></div>
+</footer>
+
+<script>
+  // 主题：与工作台共用 wb_theme，保持两边风格一致
+  (function(){
+    try{
+      var t = localStorage.getItem('wb_theme');
+      if(t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      else if(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');
+    }catch(e){}
+  })();
+  var themeBtn = document.getElementById('themeBtn');
+  function syncThemeIcon(){ themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+  syncThemeIcon();
+  themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    if(next === 'dark') document.documentElement.setAttribute('data-theme','dark');
+    else document.documentElement.removeAttribute('data-theme');
+    try{ localStorage.setItem('wb_theme', next); }catch(e){}
+    syncThemeIcon();
+  });
+
+  // 工作台链接：始终指向线上工作台绝对网址，并尝试唤起系统浏览器直接打开网页
+  (function(){
+    var WEB_URL = './demo/';
+    document.querySelectorAll('a.wb-link').forEach(function(a){
+      a.setAttribute('href', WEB_URL);
+      // 关键：不用 target=_blank —— App 内置浏览器开不了新窗口，会把它降级成"复制链接"
+      // 改为当前页直接导航，App 内点一下即刻加载工作台网页
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        location.href = WEB_URL;   // 当前 WebView 直接跳转，同域无需复制
+      });
+    });
+  })();
+
+  // 滚动淡入 + 兜底显示
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  setTimeout(function(){ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }, 2200);
+
+  // 导航高亮
+  var links = [].slice.call(document.querySelectorAll('.nav-btn'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var so = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){
+      links.forEach(function(l){ l.style.background=''; l.style.color=''; });
+      var a = links.find(function(l){ return l.getAttribute('href') === '#'+e.target.id; });
+      if(a){ a.style.background='linear-gradient(135deg,var(--accent),var(--accent-2))'; a.style.color='#fff'; }
+    }});
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){ so.observe(s); });
+</script>
+</body>
+</html>
